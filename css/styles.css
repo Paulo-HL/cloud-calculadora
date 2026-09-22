@@ -1,0 +1,138 @@
+/* Remove margens padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configura o corpo da página */
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1e3a8a
+    );
+}
+
+/* Área principal */
+.container-login {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+/* Caixa branca */
+.caixa-login {
+    padding: 35px;
+
+    background-color: white;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Título */
+.caixa-login h1 {
+    margin-bottom: 10px;
+
+    color: #1e3a8a;
+    text-align: center;
+}
+
+/* Texto abaixo do título */
+.subtitulo {
+    margin-bottom: 25px;
+
+    color: #666;
+    text-align: center;
+}
+
+/* Rótulos */
+label {
+    display: block;
+
+    margin-top: 15px;
+    margin-bottom: 5px;
+
+    color: #333;
+    font-weight: bold;
+}
+
+/* Campos */
+input {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    font-size: 16px;
+}
+
+/* Efeito ao selecionar campo */
+input:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.4);
+}
+
+/* Botões */
+button {
+    width: 100%;
+
+    margin-top: 25px;
+    padding: 12px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #2563eb;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* Efeito dos botões */
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Botão secundário */
+.botao-secundario {
+    margin-top: 12px;
+
+    background-color: #64748b;
+}
+
+.botao-secundario:hover {
+    background-color: #475569;
+}
+
+/* Mensagem de sucesso ou erro */
+#mensagem {
+    min-height: 22px;
+
+    margin-top: 18px;
+
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Esconde a área de cadastro ou login */
+.oculto {
+    display: none;
+}

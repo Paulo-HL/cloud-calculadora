@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora de Forro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <button type="button" onclick="window.location.href='../dashboard/dashboard.html'" class="btn-back">
+          ← Voltar
+        </button>
+        <h1>Calculadora de <span>Forro</span></h1>
+        <p>Calcule réguas, barras e a menor perda do seu forro de PVC ou PVC/isopor.</p>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Medidas do ambiente</h2>
+
+          <div class="row">
+            <div class="field">
+              <label for="ladoA">Lado A (m)</label>
+              <input id="ladoA" type="number" step="0.01" min="0" placeholder="Ex.: 4.50" />
+            </div>
+            <div class="field">
+              <label for="ladoB">Lado B (m)</label>
+              <input id="ladoB" type="number" step="0.01" min="0" placeholder="Ex.: 3.20" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="largura">Largura do forro (m)</label>
+            <input id="largura" type="number" step="0.01" min="0" value="0.20" />
+          </div>
+
+          <div class="field">
+            <label for="barra">Comprimento da barra (m)</label>
+            <input id="barra" type="number" step="0.01" min="0" value="6" />
+          </div>
+
+          <div class="actions">
+            <button id="calcular" class="btn-primary" type="button">Calcular</button>
+            <button id="limpar" class="btn-ghost" type="button">Limpar</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Resultado</h2>
+          <div id="saida" class="results">
+            <div class="empty">
+              Informe as medidas e toque em <b>Calcular</b> para ver o resultado.
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

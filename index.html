@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acesso ao Sistema</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/login.js" defer></script>
+</head>
+<body>
+
+    <main class="container-login">
+        <section class="caixa-login">
+
+            <!-- Área de login -->
+            <div id="areaLogin">
+                <h1>Acesso ao Sistema</h1>
+
+                <p class="subtitulo">
+                    Digite seus dados para continuar
+                </p>
+
+                <form id="formularioLogin">
+                    <label for="usuario">Usuário</label>
+
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        placeholder="Digite seu usuário"
+                        required
+                    >
+
+                    <label for="senha">Senha</label>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+
+                    <button type="submit">
+                        Entrar
+                    </button>
+                </form>
+
+                <button
+                    type="button"
+                    id="botaoCriarUsuario"
+                    class="botao-secundario"
+                >
+                    Criar usuário
+                </button>
+            </div>
+
+            <!-- Área de cadastro -->
+            <div id="areaCadastro" class="oculto">
+                <h1>Criar usuário</h1>
+
+                <p class="subtitulo">
+                    Preencha os dados para criar seu acesso
+                </p>
+
+                <form id="formularioCadastro">
+                    <label for="novoUsuario">Usuário</label>
+
+                    <input
+                        type="text"
+                        id="novoUsuario"
+                        name="novoUsuario"
+                        placeholder="Escolha um usuário"
+                        minlength="3"
+                        required
+                    >
+
+                    <label for="novaSenha">Senha</label>
+
+                    <input
+                        type="password"
+                        id="novaSenha"
+                        name="novaSenha"
+                        placeholder="Crie uma senha"
+                        minlength="6"
+                        required
+                    >
+
+                    <label for="confirmarSenha">
+                        Confirmar senha
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmarSenha"
+                        name="confirmarSenha"
+                        placeholder="Digite a senha novamente"
+                        minlength="6"
+                        required
+                    >
+
+                    <button type="submit">
+                        Cadastrar
+                    </button>
+                </form>
+
+                <button
+                    type="button"
+                    id="botaoVoltarLogin"
+                    class="botao-secundario"
+                >
+                    Voltar para o login
+                </button>
+            </div>
+
+            <p id="mensagem"></p>
+
+        </section>
+    </main>
+
+</body>
+</html>

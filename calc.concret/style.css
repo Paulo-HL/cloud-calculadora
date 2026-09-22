@@ -1,0 +1,627 @@
+        :root {
+
+            --cor-primaria: #1b2836;
+
+            --cor-secundaria: #2fbf9b;
+
+            --cor-destaque: #f0a13a;
+
+            --cor-fundo: #0f1720;
+
+            --cor-branco: #eaf2f8;
+
+            --cor-texto: #eaf2f8;
+
+            --cor-borda: #294055;
+
+            --cor-sucesso: #2fbf9b;
+
+            --cor-erro: #f87171;
+
+            --sombra: 0 18px 40px rgba(0, 0, 0, 0.35);
+
+        }
+
+
+
+        /*
+
+         * Reset básico
+
+         */
+
+        * {
+
+            box-sizing: border-box;
+
+            margin: 0;
+
+            padding: 0;
+
+        }
+
+
+
+        body {
+
+            min-height: 100vh;
+
+            background: radial-gradient(1200px 600px at 15% -10%, #1d3040 0%, var(--cor-fundo) 60%);
+
+            color: #eaf2f8;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            line-height: 1.5;
+
+        }
+
+
+
+        /*
+
+         * Cabeçalho
+
+         */
+
+        header {
+
+            position: relative;
+
+            padding: 56px 16px 24px;
+
+            color: #eaf2f8;
+            text-align: center;
+
+            background: linear-gradient(
+
+                135deg,
+
+                var(--cor-primaria),
+
+                var(--cor-secundaria)
+
+            );
+
+        }
+
+
+
+        .btn-back {
+
+            position: absolute;
+
+            top: 14px;
+
+            left: 14px;
+
+            flex: none;
+
+            min-width: auto;
+
+            padding: 9px 14px;
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+
+            border-radius: 999px;
+
+            background: rgba(255, 255, 255, 0.10);
+
+            color: #eaf2f8;
+            font-size: 0.88rem;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: background 0.2s ease, border-color 0.2s ease;
+
+        }
+
+
+
+        .btn-back:hover {
+
+            background: rgba(255, 255, 255, 0.18);
+
+            border-color: rgba(255, 255, 255, 0.35);
+
+        }
+
+
+
+        header h1 {
+
+            margin-bottom: 6px;
+
+            font-size: clamp(1.5rem, 4vw, 2.3rem);
+
+        }
+
+
+
+        header p {
+
+            font-size: 0.95rem;
+
+            opacity: 0.95;
+
+        }
+
+
+
+        /*
+
+         * Container principal
+
+         */
+
+        .container {
+
+            width: min(1180px, 94%);
+
+            margin: 28px auto;
+
+        }
+
+
+
+        .grid-principal {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1.2fr;
+
+            gap: 24px;
+
+        }
+
+
+
+        .card {
+
+            padding: 24px;
+
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+
+            background: linear-gradient(180deg, var(--cor-primaria), #16212d);
+
+            box-shadow: var(--sombra);
+
+        }
+
+
+
+        .card h2 {
+
+            margin-bottom: 18px;
+
+            color: #93a7b8;
+
+            font-size: 1.25rem;
+
+        }
+
+
+
+        /*
+
+         * Formulários
+
+         */
+
+        .grupo-formulario {
+
+            margin-bottom: 16px;
+
+        }
+
+
+
+        label {
+
+            display: block;
+
+            margin-bottom: 6px;
+
+            font-weight: bold;
+
+        }
+
+
+
+        input,
+
+        select {
+
+            width: 100%;
+
+            padding: 11px 12px;
+
+            border: 1px solid var(--cor-borda);
+
+            border-radius: 7px;
+
+            color: #eaf2f8;
+            background: #101a24;
+
+            font-size: 1rem;
+
+        }
+
+
+
+        input:focus,
+
+        select:focus {
+
+            border-color: var(--cor-secundaria);
+
+            outline: 3px solid rgba(47, 117, 181, 0.18);
+
+        }
+
+
+
+        .ajuda {
+
+            display: block;
+
+            margin-top: 5px;
+
+            color: #6b7280;
+
+            font-size: 0.82rem;
+
+        }
+
+
+
+        /*
+
+         * Grade dos campos de proporção
+
+         */
+
+        .grade-proporcoes {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 12px;
+
+        }
+
+
+
+        .campo-proporcao {
+
+            padding: 10px;
+
+            border: 1px solid var(--cor-borda);
+
+            border-radius: 8px;
+
+            background: rgba(255, 255, 255, 0.04);
+
+        }
+
+
+
+        .campo-proporcao label {
+
+            font-size: 0.9rem;
+
+        }
+
+
+
+        /*
+
+         * Botões
+
+         */
+
+        .acoes {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 20px;
+
+        }
+
+
+
+        button {
+
+            flex: 1;
+
+            min-width: 130px;
+
+            padding: 12px 18px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            color: var(--cor-branco);
+
+            cursor: pointer;
+
+            font-size: 1rem;
+
+            font-weight: bold;
+
+            transition: filter 0.2s, transform 0.2s;
+
+        }
+
+
+
+        button:hover {
+
+            filter: brightness(1.08);
+
+            transform: translateY(-1px);
+
+        }
+
+
+
+        button:active {
+
+            transform: translateY(0);
+
+        }
+
+
+
+        .btn-calcular {
+
+            background: var(--cor-secundaria);
+
+        }
+
+
+
+        .btn-resetar {
+
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--cor-branco);
+
+        }
+
+
+
+        /*
+
+         * Área dos resultados
+
+         */
+
+        .resultado-inicial {
+
+            padding: 20px;
+
+            border: 1px dashed var(--cor-borda);
+
+            border-radius: 8px;
+
+            color: #93a7b8;
+
+            text-align: center;
+
+        }
+
+
+
+        .resumo {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 12px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+
+        .resumo-item {
+
+            padding: 14px;
+
+            border-radius: 8px;
+
+            color: var(--cor-branco);
+
+            background: rgba(255, 255, 255, 0.06);
+
+            text-align: center;
+
+        }
+
+
+
+        .resumo-item strong {
+
+            display: block;
+
+            margin-top: 5px;
+
+            font-size: 1.2rem;
+
+        }
+
+
+
+        .tabela-container {
+
+            overflow-x: auto;
+
+        }
+
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+        }
+
+
+
+        th,
+
+        td {
+
+            padding: 11px 10px;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            text-align: left;
+
+            white-space: nowrap;
+
+        }
+
+
+
+        th {
+
+            color: var(--cor-branco);
+
+            background: rgba(47, 191, 155, 0.9);
+
+        }
+
+
+
+        tr:nth-child(even) {
+
+            background: #f9fafb;
+
+        }
+
+
+
+        .observacao {
+
+            margin-top: 18px;
+
+            padding: 13px;
+
+            border-left: 4px solid var(--cor-destaque);
+
+            background: #fffbeb;
+
+            font-size: 0.9rem;
+
+        }
+
+
+
+        .mensagem-erro {
+
+            margin-top: 15px;
+
+            padding: 12px;
+
+            border-radius: 7px;
+
+            color: var(--cor-erro);
+
+            background: #fee2e2;
+
+            font-weight: bold;
+
+        }
+
+
+
+        .oculto {
+
+            display: none;
+
+        }
+
+
+
+        footer {
+
+            padding: 18px;
+
+            color: #6b7280;
+
+            text-align: center;
+
+            font-size: 0.85rem;
+
+        }
+
+
+
+        /*
+
+         * Responsividade para tablets e celulares
+
+         */
+
+        @media (max-width: 850px) {
+
+            .grid-principal {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+
+        @media (max-width: 520px) {
+
+            .card {
+
+                padding: 18px;
+
+            }
+
+
+
+            .grade-proporcoes,
+
+            .resumo {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+
+            .acoes {
+
+                flex-direction: column;
+
+            }
+
+
+
+            button {
+
+                width: 100%;
+
+            }
+
+        }

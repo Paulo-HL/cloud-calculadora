@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calculadora de Tijolos</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container-calculadora">
+        <section class="caixa-calculadora">
+            <button type="button" class="btn-back" onclick="window.location.href='../dashboard/dashboard.html'">
+                ← Voltar
+            </button>
+
+            <h1>Calculadora de Tijolos</h1>
+
+            <p class="subtitulo">
+                Informe as medidas do bloco e da parede para estimar a quantidade necessária.
+            </p>
+
+            <form id="formularioTijolos">
+
+                <h2>Medidas do bloco</h2>
+
+                <div class="grupo-campos">
+                    <div class="campo">
+                        <label for="alturaBloco">
+                            Altura do bloco
+                        </label>
+
+                        <input
+                            type="number"
+                            id="alturaBloco"
+                            min="0.1"
+                            step="0.01"
+                            placeholder="Ex.: 19"
+                            required
+                        >
+
+                        <small>cm</small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="larguraBloco">
+                            Largura do bloco
+                        </label>
+
+                        <input
+                            type="number"
+                            id="larguraBloco"
+                            min="0.1"
+                            step="0.01"
+                            placeholder="Ex.: 14"
+                            required
+                        >
+
+                        <small>cm</small>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="comprimentoBloco">
+                            Comprimento do bloco
+                        </label>
+
+                        <input
+                            type="number"
+                            id="comprimentoBloco"
+                            min="0.1"
+                            step="0.01"
+                            placeholder="Ex.: 29"
+                            required
+                        >
+
+                        <small>cm</small>
+                    </div>
+                </div>
+
+                <h2>Medidas da parede</h2>
+
+                <div class="grupo-campos">
+                    <div class="campo">
+                        <label for="comprimentoParede">
+                            Comprimento da parede
+                        </label>
+
+                        <input
+                            type="number"
+                            id="comprimentoParede"
+                            min="0.1"
+                            step="0.01"
+                            placeholder="Ex.: 10"
+                            required
+                        >
+
+                        <small>m</small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="alturaParede">
+                            Altura da parede
+                        </label>
+
+                        <input
+                            type="number"
+                            id="alturaParede"
+                            min="0.1"
+                            step="0.01"
+                            placeholder="Ex.: 2.80"
+                            required
+                        >
+
+                        <small>m</small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="juntaArgamassa">
+                            Junta de argamassa
+                        </label>
+
+                        <input
+                            type="number"
+                            id="juntaArgamassa"
+                            min="0"
+                            step="0.1"
+                            value="1"
+                            required
+                        >
+
+                        <small>cm</small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="percentualPerda">
+                            Perda prevista
+                        </label>
+
+                        <input
+                            type="number"
+                            id="percentualPerda"
+                            min="0"
+                            max="100"
+                            step="1"
+                            value="10"
+                            required
+                        >
+
+                        <small>%</small>
+                    </div>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="tipoResultado">
+                        Apresentar resultado em
+                    </label>
+
+                    <select id="tipoResultado" required>
+                        <option value="m2">
+                            Metros quadrados
+                        </option>
+
+                        <option value="linear">
+                            Linear
+                        </option>
+                    </select>
+                </div>
+
+                <button type="submit">
+                    Calcular quantidade
+                </button>
+            </form>
+
+            <div
+                id="mensagem"
+                class="mensagem"
+                role="alert"
+                aria-live="polite"
+            ></div>
+
+            <section
+                id="resultado"
+                class="resultado oculto"
+            >
+                <h2>Resultado do cálculo</h2>
+
+                <div class="resultado-principal">
+                    <span id="tituloResultado"></span>
+                    <strong id="valorResultado"></strong>
+                </div>
+
+                <div class="lista-resultados">
+                    <p>
+                        <span>Área total da parede:</span>
+                        <strong id="areaParede"></strong>
+                    </p>
+
+                    <p>
+                        <span>Blocos sem perda:</span>
+                        <strong id="blocosSemPerda"></strong>
+                    </p>
+
+                    <p>
+                        <span>Blocos com perda:</span>
+                        <strong id="blocosComPerda"></strong>
+                    </p>
+
+                    <p>
+                        <span>Área da face de cada bloco:</span>
+                        <strong id="areaBloco"></strong>
+                    </p>
+
+                    <p>
+                        <span> aproximado de cada bloco:</span>
+                        <strong id="volumeBloco"></strong>
+                    </p>
+                </div>
+
+                <p class="observacao">
+                    Este é um cálculo aproximado. Para uma compra definitiva,
+                    considere recortes, vãos de portas e janelas, tipo de assentamento
+                    e orientação de um profissional.
+                </p>
+            </section>
+        </section>
+    </main>
+
+    <script src="../js/tijolo.js"></script>
+</body>
+</html>

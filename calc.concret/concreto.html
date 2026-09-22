@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+    <title>Calculadora de Concreto</title>
+</head>
+
+<body>
+    <header>
+        <button type="button" onclick="window.location.href='../dashboard/dashboard.html'" class="btn-back">
+            ← Voltar
+        </button>
+        <h1>Calculadora de Concreto</h1>
+        <p>Estimativa de materiais conforme o volume e o tipo de traço</p>
+    </header>
+
+    <main class="container">
+        <div class="grid-principal">
+
+            <!-- Painel de configuração -->
+            <section class="card">
+                <h2>Configuração do cálculo</h2>
+
+                <div class="grupo-formulario">
+                    <label for="tipoConcreto">Tipo de concreto</label>
+
+                    <select id="tipoConcreto">
+                        <option value="contrapiso">Contrapiso</option>
+                        <option value="comum">Concreto comum</option>
+                        <option value="pedrisco">Concreto com pedrisco</option>
+                    </select>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="volume">
+                        Volume desejado em m³
+                    </label>
+
+                    <input
+                        id="volume"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        value="1"
+                    >
+
+                    <small class="ajuda">
+                        Exemplo: 2,5 representa dois metros cúbicos e meio.
+                    </small>
+                </div>
+
+                <h2>Proporções do traço</h2>
+
+                <p class="ajuda">
+                    Os valores abaixo representam partes volumétricas.
+                    Você pode alterá-los conforme o traço desejado.
+                </p>
+
+                <br>
+
+                <div class="grade-proporcoes">
+                    <div class="campo-proporcao">
+                        <label for="cimento">Cimento</label>
+                        <input id="cimento" type="number" min="0" step="0.1">
+                    </div>
+
+                    <div class="campo-proporcao">
+                        <label for="areiaMedia">Areia média</label>
+                        <input id="areiaMedia" type="number" min="0" step="0.1">
+                    </div>
+
+                    <div class="campo-proporcao">
+                        <label for="areiaGrossa">Areia grossa</label>
+                        <input id="areiaGrossa" type="number" min="0" step="0.1">
+                    </div>
+
+                    <div class="campo-proporcao">
+                        <label for="pedra1">Pedra 1</label>
+                        <input id="pedra1" type="number" min="0" step="0.1">
+                    </div>
+
+                    <div class="campo-proporcao">
+                        <label for="pedrisco">Pedrisco</label>
+                        <input id="pedrisco" type="number" min="0" step="0.1">
+                    </div>
+
+                    <div class="campo-proporcao">
+                        <label for="aguaCimento">Água/cimento</label>
+                        <input id="aguaCimento" type="number" min="0" step="0.05">
+                    </div>
+                </div>
+
+                <small class="ajuda">
+                    Água/cimento é a proporção aproximada de água em relação
+                    à massa de cimento. Exemplo: 0,50 significa 50 litros
+                    de água para cada 100 kg de cimento.
+                </small>
+
+                <div class="acoes">
+                    <button
+                        type="button"
+                        class="btn-calcular"
+                        id="btnCalcular"
+                    >
+                        Calcular
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-resetar"
+                        id="btnResetar"
+                    >
+                        Resetar
+                    </button>
+                </div>
+
+                <div
+                    id="mensagemErro"
+                    class="mensagem-erro oculto"
+                    role="alert"
+                ></div>
+            </section>
+
+            <!-- Painel de resultados -->
+            <section class="card">
+                <h2>Resultados estimados</h2>
+
+                <div id="resultadoInicial" class="resultado-inicial">
+                    Preencha os dados e clique em “Calcular”.
+                </div>
+
+                <div id="resultadoFinal" class="oculto">
+                    <div class="resumo">
+                        <div class="resumo-item">
+                            Volume informado
+                            <strong id="resultadoVolume">0 m³</strong>
+                        </div>
+
+                        <div class="resumo-item">
+                            Total de materiais
+                            <strong id="resultadoMateriais">0 kg</strong>
+                        </div>
+
+                        <div class="resumo-item">
+                            Água aproximada
+                            <strong id="resultadoAguaResumo">0 L</strong>
+                        </div>
+                    </div>
+
+                    <div class="tabela-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Proporção</th>
+                                    <th>Volume estimado</th>
+                                    <th>Quantidade aproximada</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabelaResultados"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="observacao">
+                        <strong>Observação:</strong>
+                        o cálculo utiliza um fator estimado de 1,54 para
+                        converter o volume final do concreto em volume seco
+                        de materiais. A quantidade real pode variar conforme
+                        a umidade, compactação, granulometria e densidade dos
+                        materiais.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        Calculadora estimativa para planejamento de materiais.
+    </footer>
+
+    <script>
+        /*
+         * Presets dos traços.
+         *
+         * As proporções representam partes volumétricas.
+         * O campo aguaCimento representa a relação água/cimento.
+         */
+        const presets = {
+            contrapiso: {
+                nome: "Contrapiso",
+                cimento: 1,
+                areiaMedia: 5,
+                areiaGrossa: 0,
+                pedra1: 0,
+                pedrisco: 0,
+                aguaCimento: 0.50
+            },
+
+            comum: {
+                nome: "Concreto comum",
+                cimento: 1,
+                areiaMedia: 2.5,
+                areiaGrossa: 0,
+                pedra1: 1.5,
+                pedrisco: 0,
+                aguaCimento: 0.50
+            },
+
+            pedrisco: {
+                nome: "Concreto com pedrisco",
+                cimento: 1,
+                areiaMedia: 2,
+                areiaGrossa: 0,
+                pedra1: 0.5,
+                pedrisco: 1,
+                aguaCimento: 0.50
+            }
+        };
+
+        /*
+         * Densidades aparentes aproximadas dos materiais.
+         *
+         * Essas densidades são utilizadas para transformar o volume
+         * calculado em uma quantidade aproximada em quilogramas.
+         */
+        const densidades = {
+            cimento: 1400,
+            areiaMedia: 1500,
+            areiaGrossa: 1600,
+            pedra1: 1500,
+            pedrisco: 1450
+        };
+
+        /*
+         * Fator de conversão do volume final para volume seco.
+         *
+         * O volume seco costuma ser maior porque os materiais possuem
+         * vazios entre os grãos e sofrem compactação.
+         */
+        const FATOR_VOLUME_SECO = 1.54;
+
+        /*
+         * Referências aos elementos HTML
+         */
+        const tipoConcreto = document.getElementById("tipoConcreto");
+        const volumeInput = document.getElementById("volume");
+        const resultadoInicial = document.getElementById("resultadoInicial");
+        const resultadoFinal = document.getElementById("resultadoFinal");
+        const tabelaResultados = document.getElementById("tabelaResultados");
+        const mensagemErro = document.getElementById("mensagemErro");
+
+        const camposProporcao = {
+            cimento: document.getElementById("cimento"),
+            areiaMedia: document.getElementById("areiaMedia"),
+            areiaGrossa: document.getElementById("areiaGrossa"),
+            pedra1: document.getElementById("pedra1"),
+            pedrisco: document.getElementById("pedrisco"),
+            aguaCimento: document.getElementById("aguaCimento")
+        };
+
+        /*
+         * Formata números para o padrão brasileiro.
+         */
+        function formatarNumero(valor, casas = 2) {
+            return new Intl.NumberFormat("pt-BR", {
+                minimumFractionDigits: casas,
+                maximumFractionDigits: casas
+            }).format(valor);
+        }
+
+        /*
+         * Converte um valor numérico para texto.
+         */
+        function formatarQuantidade(valor, unidade) {
+            return `${formatarNumero(valor)} ${unidade}`;
+        }
+
+        /*
+         * Preenche os campos com o preset selecionado.
+         */
+        function carregarPreset() {
+            const preset = presets[tipoConcreto.value];
+
+            Object.keys(camposProporcao).forEach((campo) => {
+                camposProporcao[campo].value = preset[campo];
+            });
+
+            limparResultados();
+        }
+
+        /*
+         * Obtém os valores digitados pelo usuário.
+         */
+        function obterValores() {
+            return {
+                volume: Number(volumeInput.value),
+                cimento: Number(camposProporcao.cimento.value),
+                areiaMedia: Number(camposProporcao.areiaMedia.value),
+                areiaGrossa: Number(camposProporcao.areiaGrossa.value),
+                pedra1: Number(camposProporcao.pedra1.value),
+                pedrisco: Number(camposProporcao.pedrisco.value),
+                aguaCimento: Number(camposProporcao.aguaCimento.value)
+            };
+        }
+
+        /*
+         * Valida os campos antes do cálculo.
+         */
+        function validarValores(valores) {
+            if (!Number.isFinite(valores.volume) || valores.volume <= 0) {
+                return "Informe um volume maior que zero.";
+            }
+
+            if (
+                !Number.isFinite(valores.cimento) ||
+                valores.cimento <= 0
+            ) {
+                return "A proporção de cimento deve ser maior que zero.";
+            }
+
+            if (
+                !Number.isFinite(valores.aguaCimento) ||
+                valores.aguaCimento <= 0
+            ) {
+                return "A proporção de água/cimento deve ser maior que zero.";
+            }
+
+            const proporcoes = [
+                valores.cimento,
+                valores.areiaMedia,
+                valores.areiaGrossa,
+                valores.pedra1,
+                valores.pedrisco
+            ];
+
+            const possuiValorNegativo = proporcoes.some(
+                (valor) => !Number.isFinite(valor) || valor < 0
+            );
+
+            if (possuiValorNegativo) {
+                return "As proporções não podem conter valores negativos.";
+            }
+
+            const somaAgregados =
+                valores.areiaMedia +
+                valores.areiaGrossa +
+                valores.pedra1 +
+                valores.pedrisco;
+
+            if (somaAgregados <= 0) {
+                return "Informe pelo menos um tipo de areia ou agregado.";
+            }
+
+            return null;
+        }
+
+        /*
+         * Adiciona uma linha na tabela de resultados.
+         */
+        function adicionarLinha(
+            nome,
+            proporcao,
+            volume,
+            quantidade,
+            unidade
+        ) {
+            const linha = document.createElement("tr");
+
+            linha.innerHTML = `
+                <td>${nome}</td>
+                <td>${formatarNumero(proporcao, 2)} parte(s)</td>
+                <td>${formatarQuantidade(volume, "m³")}</td>
+                <td>${formatarQuantidade(quantidade, unidade)}</td>
+            `;
+
+            tabelaResultados.appendChild(linha);
+        }
+
+        /*
+         * Realiza o cálculo principal.
+         */
+        function calcular() {
+            const valores = obterValores();
+            const erro = validarValores(valores);
+
+            mensagemErro.classList.add("oculto");
+            mensagemErro.textContent = "";
+
+            if (erro) {
+                mensagemErro.textContent = erro;
+                mensagemErro.classList.remove("oculto");
+                return;
+            }
+
+            /*
+             * Soma das partes volumétricas dos materiais secos.
+             */
+            const somaPartes =
+                valores.cimento +
+                valores.areiaMedia +
+                valores.areiaGrossa +
+                valores.pedra1 +
+                valores.pedrisco;
+
+            /*
+             * Volume seco total necessário.
+             */
+            const volumeSeco = valores.volume * FATOR_VOLUME_SECO;
+
+            /*
+             * Cada material recebe uma fração do volume seco total.
+             */
+            const volumes = {
+                cimento: volumeSeco * valores.cimento / somaPartes,
+                areiaMedia: volumeSeco * valores.areiaMedia / somaPartes,
+                areiaGrossa: volumeSeco * valores.areiaGrossa / somaPartes,
+                pedra1: volumeSeco * valores.pedra1 / somaPartes,
+                pedrisco: volumeSeco * valores.pedrisco / somaPartes
+            };
+
+            /*
+             * Conversão dos volumes em massa utilizando as densidades.
+             */
+            const massas = {
+                cimento: volumes.cimento * densidades.cimento,
+                areiaMedia: volumes.areiaMedia * densidades.areiaMedia,
+                areiaGrossa: volumes.areiaGrossa * densidades.areiaGrossa,
+                pedra1: volumes.pedra1 * densidades.pedra1,
+                pedrisco: volumes.pedrisco * densidades.pedrisco
+            };
+
+            /*
+             * A água é calculada com base na massa de cimento.
+             *
+             * Como 1 kg de água é aproximadamente 1 litro,
+             * o valor em kg é usado como valor aproximado em litros.
+             */
+            const aguaLitros = massas.cimento * valores.aguaCimento;
+
+            const totalMateriais =
+                massas.cimento +
+                massas.areiaMedia +
+                massas.areiaGrossa +
+                massas.pedra1 +
+                massas.pedrisco;
+
+            /*
+             * Limpa a tabela antes de gerar os novos resultados.
+             */
+            tabelaResultados.innerHTML = "";
+
+            adicionarLinha(
+                "Cimento",
+                valores.cimento,
+                volumes.cimento,
+                massas.cimento,
+                "kg"
+            );
+
+            adicionarLinha(
+                "Areia média",
+                valores.areiaMedia,
+                volumes.areiaMedia,
+                massas.areiaMedia,
+                "kg"
+            );
+
+            adicionarLinha(
+                "Areia grossa",
+                valores.areiaGrossa,
+                volumes.areiaGrossa,
+                massas.areiaGrossa,
+                "kg"
+            );
+
+            adicionarLinha(
+                "Pedra 1",
+                valores.pedra1,
+                volumes.pedra1,
+                massas.pedra1,
+                "kg"
+            );
+
+            adicionarLinha(
+                "Pedrisco",
+                valores.pedrisco,
+                volumes.pedrisco,
+                massas.pedrisco,
+                "kg"
+            );
+
+            adicionarLinha(
+                "Água",
+                valores.aguaCimento,
+                0,
+                aguaLitros,
+                "L"
+            );
+
+            /*
+             * Atualiza o resumo superior.
+             */
+            document.getElementById("resultadoVolume").textContent =
+                formatarQuantidade(valores.volume, "m³");
+
+            document.getElementById("resultadoMateriais").textContent =
+                formatarQuantidade(totalMateriais, "kg");
+
+            document.getElementById("resultadoAguaResumo").textContent =
+                formatarQuantidade(aguaLitros, "L");
+
+            resultadoInicial.classList.add("oculto");
+            resultadoFinal.classList.remove("oculto");
+        }
+
+        /*
+         * Limpa a área de resultados.
+         */
+        function limparResultados() {
+            resultadoInicial.classList.remove("oculto");
+            resultadoFinal.classList.add("oculto");
+            tabelaResultados.innerHTML = "";
+            mensagemErro.classList.add("oculto");
+            mensagemErro.textContent = "";
+        }
+
+        /*
+         * Eventos da interface
+         */
+        tipoConcreto.addEventListener("change", carregarPreset);
+
+        document.getElementById("btnCalcular")
+            .addEventListener("click", calcular);
+
+        document.getElementById("btnResetar")
+            .addEventListener("click", () => {
+                volumeInput.value = 1;
+                tipoConcreto.value = "contrapiso";
+                carregarPreset();
+            });
+
+        /*
+         * Carrega o primeiro preset ao abrir a página.
+         */
+        carregarPreset();
+    </script>
+</body>
+</html>

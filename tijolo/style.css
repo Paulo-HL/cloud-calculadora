@@ -1,0 +1,298 @@
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    font-family: Arial, sans-serif;
+
+    background: radial-gradient(1200px 600px at 15% -10%, #1d3040 0%, #0f1720 60%);
+    color: #eaf2f8;
+}
+
+button.btn-back {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+
+    width: auto;
+    min-width: auto;
+    margin: 0;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+
+    color: #eaf2f8;
+    background: rgba(15, 23, 32, 0.28);
+
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button.btn-back:hover {
+    background: rgba(15, 23, 32, 0.4);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Área principal */
+.container-calculadora {
+    width: 100%;
+    max-width: 760px;
+}
+
+/* Caixa da calculadora */
+.caixa-calculadora {
+    position: relative;
+    padding: 35px;
+
+    background: linear-gradient(180deg, #1b2836, #16212d);
+    border: 1px solid #294055;
+    border-radius: 12px;
+
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Títulos */
+h1 {
+    margin-bottom: 10px;
+
+    color: #eaf2f8;
+    text-align: center;
+}
+
+h2 {
+    margin-top: 28px;
+    margin-bottom: 15px;
+
+    color: #1b2836;
+    font-size: 20px;
+
+    border-bottom: 2px solid #294055;
+    padding-bottom: 8px;
+}
+
+.subtitulo {
+    margin-bottom: 25px;
+
+    color: #93a7b8;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Organização dos campos */
+.grupo-campos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.campo {
+    position: relative;
+}
+
+.campo-completo {
+    width: 100%;
+    margin-top: 18px;
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #eaf2f8;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+
+    padding: 12px;
+    padding-right: 45px;
+
+    border: 1px solid #294055;
+    border-radius: 6px;
+
+    color: #eaf2f8;
+    background: #101a24;
+
+    font-size: 16px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 5px rgba(37, 99 235, 0.4);
+}
+
+small {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+
+    color: #64748b;
+    font-weight: bold;
+}
+
+/* Botão */
+button {
+    width: 100%;
+
+    margin-top: 28px;
+    padding: 13px;
+
+    border: none;
+    border-radius: 6px;
+
+    color: #ffffff;
+    background: #2fbf9b;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background: #26a98a;
+}
+
+/* Mensagens */
+.mensagem {
+    min-height: 24px;
+
+    margin-top: 18px;
+
+    text-align: center;
+    font-weight: bold;
+}
+
+.mensagem.erro {
+    color: #dc2626;
+}
+
+/* Área de resultados */
+.resultado {
+    margin-top: 25px;
+    padding: 22px;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+
+    background-color: #eff6ff;
+}
+
+.resultado h2 {
+    margin-top: 0;
+}
+
+/* Resultado principal */
+.resultado-principal {
+    padding: 18px;
+    margin-bottom: 18px;
+
+    border-radius: 8px;
+
+    color: #ffffff;
+    background-color: #1e3a8a;
+
+    text-align: center;
+}
+
+.resultado-principal span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 16px;
+}
+
+.resultado-principal strong {
+    font-size: 32px;
+}
+
+/* Lista de informações */
+.lista-resultados p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #dbeafe;
+
+    color: #334155;
+}
+
+.lista-resultados p:last-child {
+    border-bottom: none;
+}
+
+.lista-resultados strong {
+    color: #1e3a8a;
+    text-align: right;
+}
+
+/* Observação */
+.observacao {
+    margin-top: 18px;
+
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Classe para esconder elementos */
+.oculto {
+    display: none;
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    .caixa-calculadora {
+        padding: 22px;
+    }
+
+    .grupo-campos {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+        margin-top: 0;
+    }
+
+    .lista-resultados p {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .lista-resultados strong {
+        text-align: left;
+    }
+}

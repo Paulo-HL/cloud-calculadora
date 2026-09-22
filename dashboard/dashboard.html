@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard de Construção</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="marca">
+            <div class="logo">🏗️</div>
+            <div>
+                <h1>SotfHome</h1>
+                <span>Dashboard de cálculos</span>
+            </div>
+        </div>
+
+        <button id="botaoMenu" class="botao-menu">
+            ☰
+        </button>
+    </header>
+
+    <div class="layout">
+
+        <aside id="barraLateral" class="barra-lateral">
+
+            <h2>Menu</h2>
+
+            <button class="botao-navegacao ativo" data-secao="inicio">
+                Início
+            </button>
+
+            <button class="botao-navegacao" onclick="window.location.href='../forro/forro.html'">
+                ▦ Calculadora de forro
+            </button>
+
+            <button class="botao-navegacao" onclick="window.location.href='../calc.concret/concreto.html'">
+                ▰ Calculadora de concreto
+            </button>
+
+            <button class="botao-navegacao" onclick="window.location.href='../tijolo/tijolo.html'">
+                ▤ Calculadora de tijolos
+            </button>
+
+            <button class="botao-navegacao" data-secao="reparo">
+                🛠️ Reparo de código
+            </button>
+
+        </aside>
+
+        <main class="conteudo">
+
+            <!-- SEÇÃO INICIAL -->
+            <section id="inicio" class="secao ativa">
+
+                <div class="cabecalho-secao">
+                    <h2>Bem-vindo ao dashboard</h2>
+
+                    <p>
+                        Escolha uma ferramenta para começar seus cálculos.
+                    </p>
+                </div>
+
+                <div class="cartoes">
+
+                    <button class="cartao" 
+                    onclick="window.location.href='../forro/forro.html'">
+                        <span class="icone-cartao">▦</span>
+                        <h3>Forro</h3>
+                        <p>Calcule área, placas e margem de perda.</p>
+                    </button>
+
+                    <button class="cartao" onclick="window.location.href='../calc.concret/concreto.html'">
+                        <span class="icone-cartao">▰</span>
+                        <h3>Concreto</h3>
+                        <p>Calcule volume e estimativa de materiais.</p>
+                    </button>
+
+                    <button class="cartao" onclick="window.location.href='../tijolo/tijolo.html'">
+                        <span class="icone-cartao">▤</span>
+                        <h3>Tijolos</h3>
+                        <p>Estime a quantidade de tijolos da parede.</p>
+                    </button>
+
+                    <button class="cartao" data-abrir="reparo">
+                        <span class="icone-cartao">🛠️</span>
+                        <h3>Reparo de código</h3>
+                        <p>Analise problemas básicos em seus arquivos.</p>
+                    </button>
+
+                </div>
+
+                <div class="aviso">
+                    <strong>Atenção:</strong>
+                    os resultados são estimativas e podem variar conforme o material,
+                    o projeto e o método de execução.
+                </div>
+
+            </section>
+
+                <p class="observacao">
+                    Esta ferramenta faz verificações simples. Ela não substitui
+                    um editor, validador profissional ou revisão técnica.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>
