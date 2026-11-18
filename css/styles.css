@@ -122,6 +122,22 @@ button:hover {
     background-color: #475569;
 }
 
+.botao-link {
+    margin-top: 10px;
+    padding: 6px;
+
+    background: transparent;
+    color: #2563eb;
+
+    font-weight: normal;
+    text-decoration: underline;
+}
+
+.botao-link:hover {
+    background: transparent;
+    color: #1d4ed8;
+}
+
 /* Mensagem de sucesso ou erro */
 #mensagem {
     min-height: 22px;

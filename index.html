@@ -50,10 +50,51 @@
 
                 <button
                     type="button"
+                    id="botaoEsqueciSenha"
+                    class="botao-link"
+                >
+                    Esqueci minha senha
+                </button>
+
+                <button
+                    type="button"
                     id="botaoCriarUsuario"
                     class="botao-secundario"
                 >
                     Criar usuário
+                </button>
+            </div>
+
+            <!-- Área de recuperação de senha -->
+            <div id="areaRecuperacao" class="oculto">
+                <h1>Recuperar senha</h1>
+
+                <p class="subtitulo">
+                    Informe o e-mail cadastrado para recuperar seu acesso
+                </p>
+
+                <form id="formularioRecuperacao">
+                    <label for="emailRecuperacao">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="emailRecuperacao"
+                        name="emailRecuperacao"
+                        placeholder="voce@exemplo.com"
+                        required
+                    >
+
+                    <button type="submit">
+                        Solicitar código
+                    </button>
+                </form>
+
+                <button
+                    type="button"
+                    id="botaoVoltarRecuperacao"
+                    class="botao-secundario"
+                >
+                    Voltar para o login
                 </button>
             </div>
 
@@ -74,6 +115,16 @@
                         name="novoUsuario"
                         placeholder="Escolha um usuário"
                         minlength="3"
+                        required
+                    >
+
+                    <label for="emailCadastro">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="emailCadastro"
+                        name="emailCadastro"
+                        placeholder="voce@exemplo.com"
                         required
                     >
 

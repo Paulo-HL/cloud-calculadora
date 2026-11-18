@@ -1,10 +1,12 @@
 // Áreas da tela
 const areaLogin = document.getElementById("areaLogin");
 const areaCadastro = document.getElementById("areaCadastro");
+const areaRecuperacao = document.getElementById("areaRecuperacao");
 
 // Formulários
 const formularioLogin = document.getElementById("formularioLogin");
 const formularioCadastro = document.getElementById("formularioCadastro");
+const formularioRecuperacao = document.getElementById("formularioRecuperacao");
 
 // Campos do login
 const campoUsuario = document.getElementById("usuario");
@@ -12,6 +14,7 @@ const campoSenha = document.getElementById("senha");
 
 // Campos do cadastro
 const novoUsuario = document.getElementById("novoUsuario");
+const emailCadastro = document.getElementById("emailCadastro");
 const novaSenha = document.getElementById("novaSenha");
 const confirmarSenha = document.getElementById("confirmarSenha");
 
@@ -19,8 +22,14 @@ const confirmarSenha = document.getElementById("confirmarSenha");
 const botaoCriarUsuario =
     document.getElementById("botaoCriarUsuario");
 
+const botaoEsqueciSenha =
+    document.getElementById("botaoEsqueciSenha");
+
 const botaoVoltarLogin =
     document.getElementById("botaoVoltarLogin");
+
+const botaoVoltarRecuperacao =
+    document.getElementById("botaoVoltarRecuperacao");
 
 // Mensagem
 const mensagem = document.getElementById("mensagem");
@@ -62,8 +71,19 @@ function exibirMensagem(texto, cor) {
 botaoCriarUsuario.addEventListener("click", function() {
     areaLogin.classList.add("oculto");
     areaCadastro.classList.remove("oculto");
+    areaRecuperacao.classList.add("oculto");
 
     formularioCadastro.reset();
+    exibirMensagem("", "black");
+});
+
+// Abre a recuperação de senha
+botaoEsqueciSenha.addEventListener("click", function() {
+    areaLogin.classList.add("oculto");
+    areaCadastro.classList.add("oculto");
+    areaRecuperacao.classList.remove("oculto");
+
+    formularioRecuperacao.reset();
     exibirMensagem("", "black");
 });
 
@@ -71,9 +91,19 @@ botaoCriarUsuario.addEventListener("click", function() {
 // Volta para a tela de login
 botaoVoltarLogin.addEventListener("click", function() {
     areaCadastro.classList.add("oculto");
+    areaRecuperacao.classList.add("oculto");
     areaLogin.classList.remove("oculto");
 
-   Login.reset();
+    formularioLogin.reset();
+    exibirMensagem("", "black");
+});
+
+// Volta da recuperação para o login
+botaoVoltarRecuperacao.addEventListener("click", function() {
+    areaRecuperacao.classList.add("oculto");
+    areaLogin.classList.remove("oculto");
+
+    formularioLogin.reset();
     exibirMensagem("", "black");
 });
 
@@ -126,6 +156,7 @@ formularioCadastro.addEventListener("submit", function(evento) {
     evento.preventDefault();
 
     const usuarioDigitado = novoUsuario.value.trim();
+    const emailDigitado = emailCadastro.value.trim();
     const senhaDigitada = novaSenha.value;
     const senhaConfirmada = confirmarSenha.value;
 
@@ -165,6 +196,13 @@ formularioCadastro.addEventListener("submit", function(evento) {
         );
     });
 
+    const emailJaExiste = usuarios.some(function(usuario) {
+        return (
+            usuario.email &&
+            usuario.email.toLowerCase() === emailDigitado.toLowerCase()
+        );
+    });
+
     if (usuarioJaExiste) {
         exibirMensagem(
             "Esse usuário já está cadastrado.",
@@ -174,8 +212,18 @@ formularioCadastro.addEventListener("submit", function(evento) {
         return;
     }
 
+    if (emailJaExiste) {
+        exibirMensagem(
+            "Esse e-mail já está cadastrado.",
+            "red"
+        );
+
+        return;
+    }
+
     usuarios.push({
         nome: usuarioDigitado,
+        email: emailDigitado,
         senha: senhaDigitada
     });
 
@@ -194,4 +242,14 @@ formularioCadastro.addEventListener("submit", function(evento) {
 
         exibirMensagem("", "black");
     }, 1200);
+});
+
+// Informa que a recuperação por e-mail depende de integração futura
+formularioRecuperacao.addEventListener("submit", function(evento) {
+    evento.preventDefault();
+
+    exibirMensagem(
+        "O envio do código por e-mail ainda não está disponível.",
+        "#b45309"
+    );
 });
