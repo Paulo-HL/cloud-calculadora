@@ -99,7 +99,7 @@ function mostrarResultado(id, conteudo) {
 // CALCULADORA DE FORRO
 // ===============================
 
-document.getElementById("formularioForro").addEventListener("submit", function(evento) {
+document.getElementById("formularioForro")?.addEventListener("submit", function(evento) {
     evento.preventDefault();
 
     const comprimento = obterNumero("comprimentoForro");
@@ -150,7 +150,7 @@ document.getElementById("formularioForro").addEventListener("submit", function(e
 // CALCULADORA DE CONCRETO
 // ===============================
 
-document.getElementById("formularioConcreto").addEventListener("submit", function(evento) {
+document.getElementById("formularioConcreto")?.addEventListener("submit", function(evento) {
     evento.preventDefault();
 
     const comprimento = obterNumero("comprimentoConcreto");
@@ -203,7 +203,7 @@ document.getElementById("formularioConcreto").addEventListener("submit", functio
 // CALCULADORA DE TIJOLOS
 // ===============================
 
-document.getElementById("formularioTijolo").addEventListener("submit", function(evento) {
+document.getElementById("formularioTijolo")?.addEventListener("submit", function(evento) {
     evento.preventDefault();
 
     const comprimentoParede = obterNumero("comprimentoParede");
@@ -255,7 +255,7 @@ document.getElementById("formularioTijolo").addEventListener("submit", function(
 
 const botaoAnalisar = document.getElementById("botaoAnalisar");
 
-botaoAnalisar.addEventListener("click", function() {
+botaoAnalisar?.addEventListener("click", function() {
     const linguagem = document.getElementById("linguagem").value;
     const codigo = document.getElementById("codigo").value.trim();
 

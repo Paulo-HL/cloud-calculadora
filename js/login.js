@@ -1,255 +1,187 @@
-// Áreas da tela
+import { supabase } from "./supabase.js";
+
 const areaLogin = document.getElementById("areaLogin");
 const areaCadastro = document.getElementById("areaCadastro");
 const areaRecuperacao = document.getElementById("areaRecuperacao");
-
-// Formulários
 const formularioLogin = document.getElementById("formularioLogin");
 const formularioCadastro = document.getElementById("formularioCadastro");
 const formularioRecuperacao = document.getElementById("formularioRecuperacao");
-
-// Campos do login
-const campoUsuario = document.getElementById("usuario");
+const formularioNovaSenha = document.getElementById("formularioNovaSenha");
+const campoEmailLogin = document.getElementById("emailLogin");
 const campoSenha = document.getElementById("senha");
-
-// Campos do cadastro
 const novoUsuario = document.getElementById("novoUsuario");
 const emailCadastro = document.getElementById("emailCadastro");
 const novaSenha = document.getElementById("novaSenha");
 const confirmarSenha = document.getElementById("confirmarSenha");
-
-// Botões
-const botaoCriarUsuario =
-    document.getElementById("botaoCriarUsuario");
-
-const botaoEsqueciSenha =
-    document.getElementById("botaoEsqueciSenha");
-
-const botaoVoltarLogin =
-    document.getElementById("botaoVoltarLogin");
-
-const botaoVoltarRecuperacao =
-    document.getElementById("botaoVoltarRecuperacao");
-
-// Mensagem
 const mensagem = document.getElementById("mensagem");
 
-// Nome usado para salvar os usuários no navegador
-const CHAVE_USUARIOS = "usuariosSistema";
-
-
-// Busca os usuários salvos no navegador
-function obterUsuarios() {
-    const usuariosSalvos =
-        localStorage.getItem(CHAVE_USUARIOS);
-
-    if (!usuariosSalvos) {
-        return [];
-    }
-
-    return JSON.parse(usuariosSalvos);
-}
-
-
-// Salva a lista de usuários no navegador
-function salvarUsuarios(usuarios) {
-    localStorage.setItem(
-        CHAVE_USUARIOS,
-        JSON.stringify(usuarios)
-    );
-}
-
-
-// Exibe mensagem na tela
-function exibirMensagem(texto, cor) {
+function exibirMensagem(texto, cor = "#1f2937") {
     mensagem.textContent = texto;
     mensagem.style.color = cor;
 }
 
-
-// Abre a tela de cadastro
-botaoCriarUsuario.addEventListener("click", function() {
+document.getElementById("botaoCriarUsuario").addEventListener("click", function() {
     areaLogin.classList.add("oculto");
-    areaCadastro.classList.remove("oculto");
     areaRecuperacao.classList.add("oculto");
-
+    areaCadastro.classList.remove("oculto");
     formularioCadastro.reset();
-    exibirMensagem("", "black");
+    exibirMensagem("");
 });
 
-// Abre a recuperação de senha
-botaoEsqueciSenha.addEventListener("click", function() {
+document.getElementById("botaoEsqueciSenha").addEventListener("click", function() {
     areaLogin.classList.add("oculto");
     areaCadastro.classList.add("oculto");
     areaRecuperacao.classList.remove("oculto");
-
     formularioRecuperacao.reset();
-    exibirMensagem("", "black");
+    exibirMensagem("");
 });
 
-
-// Volta para a tela de login
-botaoVoltarLogin.addEventListener("click", function() {
+document.getElementById("botaoVoltarLogin").addEventListener("click", function() {
     areaCadastro.classList.add("oculto");
     areaRecuperacao.classList.add("oculto");
     areaLogin.classList.remove("oculto");
-
     formularioLogin.reset();
-    exibirMensagem("", "black");
+    exibirMensagem("");
 });
 
-// Volta da recuperação para o login
-botaoVoltarRecuperacao.addEventListener("click", function() {
+document.getElementById("botaoVoltarRecuperacao").addEventListener("click", function() {
     areaRecuperacao.classList.add("oculto");
+    formularioNovaSenha.classList.add("oculto");
+    formularioRecuperacao.classList.remove("oculto");
     areaLogin.classList.remove("oculto");
-
     formularioLogin.reset();
-    exibirMensagem("", "black");
+    exibirMensagem("");
 });
 
-
-// Realiza o login
-formularioLogin.addEventListener("submit", function(evento) {
+formularioLogin.addEventListener("submit", async function(evento) {
     evento.preventDefault();
+    exibirMensagem("Entrando...");
 
-    const usuarioDigitado = campoUsuario.value.trim();
-    const senhaDigitada = campoSenha.value;
-
-    const usuarios = obterUsuarios();
-
-    const usuarioEncontrado = usuarios.find(function(usuario) {
-        return (
-            usuario.nome.toLowerCase() ===
-            usuarioDigitado.toLowerCase() &&
-            usuario.senha === senhaDigitada
-        );
+    const { error } = await supabase.auth.signInWithPassword({
+        email: campoEmailLogin.value.trim(),
+        password: campoSenha.value
     });
 
-    if (!usuarioEncontrado) {
-        exibirMensagem(
-            "Usuário ou senha incorretos.",
-            "red"
-        );
-
+    if (error) {
+        exibirMensagem(`Não foi possível entrar: ${error.message}`, "#b91c1c");
         return;
     }
 
-    exibirMensagem(
-        "Login realizado com sucesso!",
-        "green"
-    );
-
-    // Guarda apenas o nome do usuário conectado
-    sessionStorage.setItem(
-        "usuarioLogado",
-        usuarioEncontrado.nome
-    );
-
-    setTimeout(function() {
-        window.location.href = "dashboard/dashboard.html";
-    }, 800);
+    window.location.href = "dashboard/dashboard.html";
 });
 
-
-// Cria um novo usuário
-formularioCadastro.addEventListener("submit", function(evento) {
+formularioCadastro.addEventListener("submit", async function(evento) {
     evento.preventDefault();
 
-    const usuarioDigitado = novoUsuario.value.trim();
-    const emailDigitado = emailCadastro.value.trim();
-    const senhaDigitada = novaSenha.value;
-    const senhaConfirmada = confirmarSenha.value;
+    const username = novoUsuario.value.trim();
+    const email = emailCadastro.value.trim();
+    const password = novaSenha.value;
 
-    if (usuarioDigitado.length < 3) {
-        exibirMensagem(
-            "O usuário deve ter pelo menos 3 caracteres.",
-            "red"
-        );
-
+    if (username.length < 3) {
+        exibirMensagem("O nome de usuário precisa ter pelo menos 3 caracteres.", "#b91c1c");
         return;
     }
 
-    if (senhaDigitada.length < 6) {
-        exibirMensagem(
-            "A senha deve ter pelo menos 6 caracteres.",
-            "red"
-        );
-
+    if (password.length < 6) {
+        exibirMensagem("A senha precisa ter pelo menos 6 caracteres.", "#b91c1c");
         return;
     }
 
-    if (senhaDigitada !== senhaConfirmada) {
-        exibirMensagem(
-            "As senhas não são iguais.",
-            "red"
-        );
-
+    if (password !== confirmarSenha.value) {
+        exibirMensagem("As senhas não são iguais.", "#b91c1c");
         return;
     }
 
-    const usuarios = obterUsuarios();
+    exibirMensagem("Criando sua conta...");
 
-    const usuarioJaExiste = usuarios.some(function(usuario) {
-        return (
-            usuario.nome.toLowerCase() ===
-            usuarioDigitado.toLowerCase()
-        );
+    const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { username } }
     });
 
-    const emailJaExiste = usuarios.some(function(usuario) {
-        return (
-            usuario.email &&
-            usuario.email.toLowerCase() === emailDigitado.toLowerCase()
-        );
-    });
+    if (error) {
+        const mensagemErro = error.message.toLowerCase();
 
-    if (usuarioJaExiste) {
-        exibirMensagem(
-            "Esse usuário já está cadastrado.",
-            "red"
-        );
+        if (mensagemErro.includes("email rate limit exceeded") || mensagemErro.includes("over_email_send_rate_limit")) {
+            exibirMensagem(
+                "O Supabase atingiu o limite temporário de envio de e-mails. Aguarde o limite liberar ou desative a confirmação de e-mail enquanto testa o projeto.",
+                "#b91c1c"
+            );
+            return;
+        }
 
+        exibirMensagem(`Não foi possível criar a conta: ${error.message}`, "#b91c1c");
         return;
     }
-
-    if (emailJaExiste) {
-        exibirMensagem(
-            "Esse e-mail já está cadastrado.",
-            "red"
-        );
-
-        return;
-    }
-
-    usuarios.push({
-        nome: usuarioDigitado,
-        email: emailDigitado,
-        senha: senhaDigitada
-    });
-
-    salvarUsuarios(usuarios);
-
-    exibirMensagem(
-        "Usuário criado com sucesso!",
-        "green"
-    );
 
     formularioCadastro.reset();
 
-    setTimeout(function() {
-        areaCadastro.classList.add("oculto");
-        areaLogin.classList.remove("oculto");
+    if (data.session) {
+        window.location.href = "dashboard/dashboard.html";
+        return;
+    }
 
-        exibirMensagem("", "black");
-    }, 1200);
+    areaCadastro.classList.add("oculto");
+    areaLogin.classList.remove("oculto");
+    exibirMensagem("Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre.", "#166534");
 });
 
-// Informa que a recuperação por e-mail depende de integração futura
-formularioRecuperacao.addEventListener("submit", function(evento) {
+formularioRecuperacao.addEventListener("submit", async function(evento) {
+    evento.preventDefault();
+    exibirMensagem("Enviando solicitação...");
+
+    const email = document.getElementById("emailRecuperacao").value.trim();
+    const redirectTo = `${window.location.origin}${window.location.pathname}`;
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+
+    if (error) {
+        exibirMensagem(`Não foi possível enviar o e-mail: ${error.message}`, "#b91c1c");
+        return;
+    }
+
+    exibirMensagem("Se esse e-mail estiver cadastrado, você receberá uma mensagem para redefinir a senha.", "#166534");
+});
+
+formularioNovaSenha.addEventListener("submit", async function(evento) {
     evento.preventDefault();
 
-    exibirMensagem(
-        "O envio do código por e-mail ainda não está disponível.",
-        "#b45309"
-    );
+    const password = document.getElementById("senhaRedefinida").value;
+    const passwordConfirmation = document.getElementById("confirmarSenhaRedefinida").value;
+
+    if (password.length < 6) {
+        exibirMensagem("A senha precisa ter pelo menos 6 caracteres.", "#b91c1c");
+        return;
+    }
+
+    if (password !== passwordConfirmation) {
+        exibirMensagem("As senhas não são iguais.", "#b91c1c");
+        return;
+    }
+
+    const { error } = await supabase.auth.updateUser({ password });
+
+    if (error) {
+        exibirMensagem(`Não foi possível atualizar a senha: ${error.message}`, "#b91c1c");
+        return;
+    }
+
+    await supabase.auth.signOut();
+    formularioNovaSenha.reset();
+    formularioNovaSenha.classList.add("oculto");
+    formularioRecuperacao.classList.remove("oculto");
+    areaRecuperacao.classList.add("oculto");
+    areaLogin.classList.remove("oculto");
+    exibirMensagem("Senha alterada. Entre com sua nova senha.", "#166534");
+});
+
+supabase.auth.onAuthStateChange(function(event) {
+    if (event === "PASSWORD_RECOVERY") {
+        areaLogin.classList.add("oculto");
+        areaCadastro.classList.add("oculto");
+        areaRecuperacao.classList.remove("oculto");
+        formularioRecuperacao.classList.add("oculto");
+        formularioNovaSenha.classList.remove("oculto");
+        exibirMensagem("Defina uma nova senha para sua conta.");
+    }
 });

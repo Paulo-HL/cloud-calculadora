@@ -181,7 +181,9 @@
         Calculadora estimativa para planejamento de materiais.
     </footer>
 
-    <script>
+    <script type="module">
+        import { salvarCalculo } from "../js/historico.js";
+
         /*
          * Presets dos traços.
          *
@@ -382,7 +384,7 @@
         /*
          * Realiza o cálculo principal.
          */
-        function calcular() {
+        async function calcular() {
             const valores = obterValores();
             const erro = validarValores(valores);
 
@@ -514,6 +516,20 @@
 
             resultadoInicial.classList.add("oculto");
             resultadoFinal.classList.remove("oculto");
+
+            await salvarCalculo({
+                tipo: "concreto",
+                titulo: `Cálculo de ${presets[tipoConcreto.value].nome.toLowerCase()}`,
+                entradas: { tipo: tipoConcreto.value, ...valores },
+                resultado: {
+                    volume: valores.volume,
+                    totalMateriaisKg: totalMateriais,
+                    aguaLitros,
+                    volumesM3: volumes,
+                    massasKg: massas
+                },
+                container: resultadoFinal
+            });
         }
 
         /*
@@ -547,5 +563,6 @@
          */
         carregarPreset();
     </script>
+    <script type="module" src="../js/auth-guard.js"></script>
 </body>
 </html>

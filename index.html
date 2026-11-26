@@ -7,7 +7,7 @@
     <title>Acesso ao Sistema</title>
 
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/login.js" defer></script>
+    <script type="module" src="js/login.js"></script>
 </head>
 <body>
 
@@ -23,13 +23,13 @@
                 </p>
 
                 <form id="formularioLogin">
-                    <label for="usuario">Usuário</label>
+                    <label for="emailLogin">E-mail</label>
 
                     <input
-                        type="text"
-                        id="usuario"
-                        name="usuario"
-                        placeholder="Digite seu usuário"
+                        type="email"
+                        id="emailLogin"
+                        name="emailLogin"
+                        placeholder="voce@exemplo.com"
                         required
                     >
 
@@ -85,8 +85,30 @@
                     >
 
                     <button type="submit">
-                        Solicitar código
+                        Enviar link de recuperação
                     </button>
+                </form>
+
+                <form id="formularioNovaSenha" class="oculto">
+                    <label for="senhaRedefinida">Nova senha</label>
+                    <input
+                        type="password"
+                        id="senhaRedefinida"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <label for="confirmarSenhaRedefinida">Confirmar nova senha</label>
+                    <input
+                        type="password"
+                        id="confirmarSenhaRedefinida"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button type="submit">Salvar nova senha</button>
                 </form>
 
                 <button

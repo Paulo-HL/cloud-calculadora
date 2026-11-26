@@ -1,3 +1,5 @@
+import { salvarCalculo } from "./historico.js";
+
 const el = {
   ladoA: document.getElementById('ladoA'),
   ladoB: document.getElementById('ladoB'),
@@ -95,7 +97,7 @@ function validarEntradas(ladoA, ladoB, largura, barra) {
   return true;
 }
 
-function calcular() {
+async function calcular() {
   const ladoA = num(el.ladoA.value);
   const ladoB = num(el.ladoB.value);
   const largura = num(el.largura.value);
@@ -119,6 +121,14 @@ function calcular() {
   }
 
   exibirResultado(melhor);
+
+  await salvarCalculo({
+    tipo: 'forro',
+    titulo: 'Cálculo de forro',
+    entradas: { ladoA, ladoB, largura, comprimentoBarra: barra },
+    resultado: melhor,
+    container: el.saida
+  });
 }
 
 function limpar() {

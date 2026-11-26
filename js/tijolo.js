@@ -1,3 +1,5 @@
+import { salvarCalculo } from "./historico.js";
+
 // Localiza o formulário
 const formularioTijolos = document.getElementById("formularioTijolos");
 
@@ -48,7 +50,7 @@ function limparMensagem() {
 }
 
 // Executa o cálculo quando o formulário for enviado
-formularioTijolos.addEventListener("submit", function(evento) {
+formularioTijolos.addEventListener("submit", async function(evento) {
     evento.preventDefault();
 
     limparMensagem();
@@ -189,4 +191,28 @@ formularioTijolos.addEventListener("submit", function(evento) {
 
     // Exibe a seção de resultados
     resultado.classList.remove("oculto");
+
+    await salvarCalculo({
+        tipo: "tijolo",
+        titulo: "Cálculo de tijolos",
+        entradas: {
+            alturaBloco: alturaDoBloco,
+            larguraBloco: larguraDoBloco,
+            comprimentoBloco: comprimentoDoBloco,
+            comprimentoParede: comprimentoDaParede,
+            alturaParede: alturaDaParede,
+            juntaArgamassa: tamanhoDaJunta,
+            percentualPerda: perda,
+            tipoResultado: tipoResultado.value
+        },
+        resultado: {
+            areaParedeM2: areaTotalDaParede,
+            blocosSemPerda: quantidadeSemPerda,
+            blocosComPerda: Math.ceil(quantidadeComPerda),
+            blocosLinearesComPerda: Math.ceil(quantidadeLinearComPerda),
+            areaFaceBlocoM2: areaDaFaceDoBloco,
+            volumeBlocoM3: volumeDoBloco
+        },
+        container: resultado
+    });
 });
